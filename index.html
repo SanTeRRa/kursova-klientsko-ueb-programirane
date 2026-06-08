@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моят Тренировъчен Дневник</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .app-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+            font-size: 2rem;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .panel {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            flex: 1 1 320px;
+        }
+
+        .panel-wide {
+            flex: 2 1 600px;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            margin-bottom: 20px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-row input[type="text"],
+        .form-row input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            background-color: #f8fafc;
+            color: #2d3748;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .form-row input:focus {
+            outline: none;
+            border-color: #3182ce;
+            background-color: #fff;
+        }
+
+        .check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #ea580c; /* Свеж оранжев цвят за фитнес усещане */
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            background-color: #c2410c;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .sw-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .sw-header h2 { border: none; margin: 0; padding: 0; }
+        .sw-stats { text-align: right; }
+        .sw-stats p { margin: 5px 0; color: #718096; font-size: 0.9rem; }
+        .sw-stats strong { color: #ea580c; font-size: 1.2rem; }
+        
+        .sw-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .sw-table th, .sw-table td {
+            padding: 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .sw-table th {
+            color: #4a5568;
+            font-weight: 700;
+            background-color: #f8fafc;
+        }
+        .sw-delete-btn {
+            background-color: #fff5f5;
+            color: #e53e3e;
+            border: 1px solid #feb2b2;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .sw-delete-btn:hover {
+            background-color: #e53e3e;
+            color: #fff;
+        }
+        .sw-empty-message {
+            text-align: center;
+            color: #a0aec0;
+            padding: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <h1 class="page-title">Тренировъчен Калкулатор</h1>
+        
+        <div class="dashboard">
+            <div class="panel">
+                <h2>Ново упражнение</h2>
+                <form id="exerciseForm">
+                    <div class="form-row">
+                        <label for="exerciseName">Име на упражнение</label>
+                        <input type="text" id="exerciseName" required placeholder="напр. Клек, Лежанка">
+                    </div>
+                    
+                    <div class="form-row">
+                        <label for="sets">Брой серии</label>
+                        <input type="number" id="sets" required min="1" placeholder="3">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="reps">Повторения (в серия)</label>
+                        <input type="number" id="reps" required min="1" placeholder="10">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="weight">Тежест (кг)</label>
+                        <input type="number" id="weight" required min="0" placeholder="60">
+                    </div>
+
+                    <div class="form-row">
+                        <label class="check-wrap">
+                            <input type="checkbox" id="includesBodyWeight">
+                            Включи собствено тегло
+                        </label>
+                    </div>
+
+                    <button type="submit" class="action-btn">Добави в списъка</button>
+                </form>
+            </div>
+
+            <div class="panel panel-wide">
+                <div id="strengthWidgetContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="StrengthWidget.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const widget = new StrengthWidget('#strengthWidgetContainer', {
+                bodyWeight: 82,
+                theme: 'light' // Сменихме на светла тема
+            });
+
+            const form = document.getElementById('exerciseForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const exerciseName = document.getElementById('exerciseName').value;
+                const sets = parseInt(document.getElementById('sets').value, 10);
+                const reps = parseInt(document.getElementById('reps').value, 10);
+                const weight = parseFloat(document.getElementById('weight').value);
+                const includesBodyWeight = document.getElementById('includesBodyWeight').checked;
+
+                widget.addLog(exerciseName, sets, reps, weight, includesBodyWeight);
+
+                form.reset();
+                document.getElementById('exerciseName').focus();
+            });
+        });
+    </script>
+</body>
+</html>
